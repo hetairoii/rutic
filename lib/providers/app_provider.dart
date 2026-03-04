@@ -6,6 +6,8 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'dart:convert';
 import 'dart:async';
 
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
 // Modelo de mensaje para persistencia
 class ChatMessage {
   final String text;
@@ -36,11 +38,12 @@ class AppProvider with ChangeNotifier {
   static const String _userNameKey = 'user_name';
   static const String _hasActiveChatKey = 'has_active_chat';
   
-  // Tu API KEY de Gemini (normalmente iría en .env o build config)
-  static const String _apiKey = 'AIzaSyCSGSpzv6vdsQpHy75D-P8_lN1CtmsyGsQ'; 
+  // Tu API KEY de Gemini
+  // static const String _apiKey = 'AIzaSyCSGSpzv6vdsQpHy75D-P8_lN1CtmsyGsQ'; 
   
   // Estado
   String _currentThemeName = AnxietyReliefTheme.calmBlue;
+
   bool _isDarkMode = false;
   String _language = 'es'; // 'es' or 'en'
   String? _userName;
@@ -110,8 +113,8 @@ class AppProvider with ChangeNotifier {
     ];
 
     _model = GenerativeModel(
-      model: 'gemini-3.1-flash-lite-preview',
-      apiKey: _apiKey,
+      model: 'gemini-3.1-flash-lite-preview', // or your desired model name
+      apiKey: dotenv.env['GEMINI_API_KEY'] ?? '',
       safetySettings: safetySettings,
     );
   }
